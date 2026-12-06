@@ -1,0 +1,21 @@
+# Ignore files not needed for deployment
+.git
+.gitignore
+Dockerfile
+render.yaml
+README.md
+docs/
+samples/
+tests/
+*.md
+.env
+.env.local
+.env.*.local
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.env
