@@ -122,6 +122,6 @@ def index():
     return FileResponse(STATIC / "index.html")
 
 
-# Only mount static files when not on Vercel (Vercel handles static files via vercel.json routes)
-if not IS_VERCEL:
-    app.mount("/static", StaticFiles(directory=STATIC), name="static")
+# Mount static files so /static/styles.css, /static/app.js etc. are served
+# on all platforms including Vercel (vercel.json routes rewrite to these paths).
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
