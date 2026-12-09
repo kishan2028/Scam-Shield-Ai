@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import time
+from typing import Optional, Tuple
 
 from .heuristics import analyze_offline
 from .prompts import RESPONSE_SCHEMA, SYSTEM_PROMPT, USER_TEMPLATE
@@ -60,8 +61,8 @@ def analyze(
     text: str = "",
     language: str = "English",
     country: str = "unknown",
-    image: tuple[bytes, str] | None = None,
-    audio: tuple[bytes, str] | None = None,
+    image: Optional[Tuple[bytes, str]] = None,
+    audio: Optional[Tuple[bytes, str]] = None,
 ) -> dict:
     text = (text or "")[:MAX_TEXT_CHARS]
     client = _client()

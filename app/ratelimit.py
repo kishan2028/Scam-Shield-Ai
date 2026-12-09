@@ -10,6 +10,7 @@ import os
 import threading
 import time
 from collections import defaultdict, deque
+from typing import Optional
 
 PER_MINUTE = int(os.getenv("RATE_PER_MINUTE", "8"))
 PER_DAY = int(os.getenv("RATE_PER_DAY", "80"))
@@ -26,7 +27,7 @@ def client_ip(headers, fallback: str) -> str:
     return fwd.split(",")[0].strip() or fallback or "unknown"
 
 
-def check(ip: str, now: float | None = None) -> str | None:
+def check(ip: str, now: Optional[float] = None) -> Optional[str]:
     """Return an error message if this visitor must wait, else None (and record the hit)."""
     now = now or time.time()
     with _lock:
@@ -44,7 +45,7 @@ def check(ip: str, now: float | None = None) -> str | None:
         return None
 
 
-def ai_budget_available(now: float | None = None) -> bool:
+def ai_budget_available(now: Optional[float] = None) -> bool:
     """Count one AI call against the global daily budget."""
     day = time.strftime("%Y-%m-%d", time.gmtime(now or time.time()))
     with _lock:

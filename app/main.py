@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from typing import Optional, Set, Tuple
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
@@ -31,7 +32,7 @@ app = FastAPI(title="ScamShield", version="1.1.0")
 IS_VERCEL = os.getenv("VERCEL") == "1"
 
 
-async def _read(upload: UploadFile | None, allowed: set[str]) -> tuple[bytes, str] | None:
+async def _read(upload: Optional[UploadFile], allowed: Set[str]) -> Optional[Tuple[bytes, str]]:
     if upload is None or not upload.filename:
         return None
     mime = (upload.content_type or "").split(";")[0]
@@ -66,8 +67,8 @@ async def analyze_endpoint(
     text: str = Form(""),
     language: str = Form("English"),
     country: str = Form("OTHER"),
-    image: UploadFile | None = File(None),
-    audio: UploadFile | None = File(None),
+    image: Optional[UploadFile] = File(None),
+    audio: Optional[UploadFile] = File(None),
 ):
     img = await _read(image, IMAGE_TYPES)
     aud = await _read(audio, AUDIO_TYPES)
